@@ -1,0 +1,25 @@
+# colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Run artefacts (kept out of git; selected evidence is copied to docs/ explicitly)
+*.bag
+rosbag2_*/
+*.db3
+*.mcap
+goat_m0_audit_*.txt
