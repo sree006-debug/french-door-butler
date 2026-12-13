@@ -1,0 +1,23 @@
+# Kitchen loaded / customer received / operator unloaded at home (design §5.3).
+# Accepted only if type, batch_id and location match the one open wait window.
+
+uint8 KITCHEN_LOADED=1
+uint8 TABLE_RECEIVED=2
+uint8 HOME_UNLOADED=3
+
+uint8    type
+string   batch_id             # must equal ButlerStatus.batch_id
+string   location             # "kitchen" | "home" | table name
+string[] order_ids            # empty = every order still expected at this stop
+---
+uint8 ACCEPTED=0
+uint8 STALE_BATCH=1
+uint8 NOT_WAITING=2
+uint8 WRONG_LOCATION=3
+uint8 WRONG_TYPE=4
+uint8 UNKNOWN_ORDER=5
+uint8 DUPLICATE=6
+
+bool   accepted
+uint8  code
+string message

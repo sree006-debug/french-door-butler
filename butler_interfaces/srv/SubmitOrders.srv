@@ -1,0 +1,19 @@
+# Host submits one or more orders (design §5.1, §9, §13).
+# Accepted atomically: all tables valid, or no order is created.
+
+uint8 POLICY_DEFAULT=0        # use parameter default_return_policy
+uint8 POLICY_VIA_KITCHEN=1    # undelivered food: table -> kitchen -> home (S3b)
+uint8 POLICY_DIRECT_HOME=2    # undelivered food: table -> home, operator unloads (S2)
+
+string[] tables
+uint8    return_policy        # applies to every order in this request
+---
+uint8 ACCEPTED=0
+uint8 EMPTY_REQUEST=1
+uint8 UNKNOWN_TABLE=2
+uint8 INVALID_POLICY=3
+
+bool     accepted
+uint8    code
+string   message
+string[] order_ids            # one per table, in request order

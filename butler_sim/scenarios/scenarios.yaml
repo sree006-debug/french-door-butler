@@ -1,0 +1,185 @@
+# Copyright 2026 Sreekeerthi M
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+#
+# Scenario data for the Gazebo runs (M5, design §16 / §23).
+# Read by butler_sim/scripts/scenario_runner.py. The runner only *plays* the
+# kitchen staff, customers and operator; every route decision is made by
+# butler_manager. Expectations of scenarios that also exist at CORE level
+# (butler_robot/test/test_scenarios.py, same id) are cross-checked by
+# butler_sim/test/test_scenarios_data.py, so the two cannot drift apart.
+#
+# Fields
+#   orders       list of {tables: [...], policy: default|via_kitchen|direct_home},
+#                submitted in order at the start
+#   config       butler_manager parameter overrides (merged over defaults.config)
+#   confirm_at   locations where the actor confirms when the robot waits there
+#                (kitchen = KITCHEN_LOADED, table = TABLE_RECEIVED,
+#                home = HOME_UNLOADED by the operator)
+#   actions      one-shot reactions, in list order:
+#                  when: {state: WAITING|NAVIGATING, location: <loc>}
+#                  delay: sim seconds after the trigger (default 0)
+#                  do: cancel  (table: <table>)          expect: ACCEPTED|...
+#                  do: confirm (location/batch_id/type overrides)  expect: <code>
+#   expect
+#     route      locations physically reached (goal SUCCEEDED), starting at home
+#     goals      every Nav2 goal sent, in order (default: route[1:])
+#     preempted  goals the manager pre-empts: Nav2 ends them CANCELED, or ABORTED
+#                when the next goal pre-empts them first (default: none)
+#     nav_failed goals that must end ABORTED (default: none)
+#     orders     table -> [status, food, reason]
+#     end_state  IDLE (default) | WAITING | ERROR
+
+defaults:
+  config:
+    kitchen_timeout_sec: 15.0
+    table_timeout_sec: 15.0
+    batch_window_sec: 3.0
+  timeout_sec: 360            # sim seconds per scenario
+
+scenarios:
+  # ---------------------------------------------------------------- S1
+  - id: S1
+    title: Deliver without any confirmation (auto-confirm on arrival)
+    config: {require_kitchen_confirmation: false, require_table_confirmation: false}
+    orders: [{tables: [table1], policy: default}]
+    confirm_at: []
+    expect:
+      route: [home, kitchen, table1, home]
+      orders: {table1: [DELIVERED, HANDED_OVER, NONE]}
+
+  # ---------------------------------------------------------------- S2
+  - id: S2K
+    title: Nobody loads the food at the kitchen -> home
+    orders: [{tables: [table1], policy: direct_home}]
+    confirm_at: []
+    expect:
+      route: [home, kitchen, home]
+      orders: {table1: [FAILED, NOT_LOADED, KITCHEN_TIMEOUT]}
+
+  - id: S2T
+    title: Table does not confirm, DIRECT_HOME -> home, operator unloads
+    orders: [{tables: [table1], policy: direct_home}]
+    confirm_at: [kitchen, home]
+    expect:
+      route: [home, kitchen, table1, home]
+      orders: {table1: [FAILED, UNLOADED_AT_HOME, TABLE_TIMEOUT]}
+
+  # ---------------------------------------------------------------- S3
+  - id: S3A
+    title: No kitchen confirmation -> home
+    orders: [{tables: [table1], policy: via_kitchen}]
+    confirm_at: []
+    expect:
+      route: [home, kitchen, home]
+      orders: {table1: [FAILED, NOT_LOADED, KITCHEN_TIMEOUT]}
+
+  - id: S3B
+    title: Table does not confirm, VIA_KITCHEN -> kitchen -> home
+    orders: [{tables: [table1], policy: via_kitchen}]
+    confirm_at: [kitchen]
+    expect:
+      route: [home, kitchen, table1, kitchen, home]
+      orders: {table1: [FAILED, RETURNED_TO_KITCHEN, TABLE_TIMEOUT]}
+
+  # ---------------------------------------------------------------- S4
+  - id: S4A
+    title: Cancelled on the way to the kitchen -> goal pre-empted -> home
+    orders: [{tables: [table1], policy: via_kitchen}]
+    confirm_at: [kitchen, table1]
+    actions:
+      - {when: {state: NAVIGATING, location: kitchen}, delay: 4.0, do: cancel, table: table1}
+    expect:
+      route: [home, home]
+      goals: [kitchen, home]
+      preempted: [kitchen]
+      orders: {table1: [CANCELLED, NOT_LOADED, NONE]}
+
+  - id: S4B
+    title: Cancelled on the way to the table -> goal pre-empted -> kitchen -> home
+    orders: [{tables: [table1], policy: via_kitchen}]
+    confirm_at: [kitchen, table1]
+    actions:
+      - {when: {state: NAVIGATING, location: table1}, delay: 3.0, do: cancel, table: table1}
+    expect:
+      route: [home, kitchen, kitchen, home]
+      goals: [kitchen, table1, kitchen, home]
+      preempted: [table1]
+      orders: {table1: [CANCELLED, RETURNED_TO_KITCHEN, NONE]}
+
+  # ---------------------------------------------------------------- S5
+  - id: S5
+    title: Three tables, all confirmed; stale and invalid confirmations rejected
+    orders: [{tables: [table1, table2, table3], policy: default}]
+    confirm_at: [kitchen, table1, table2, table3]
+    actions:      # sent while waiting at table1, before the real confirmation
+      - {when: {state: WAITING, location: table1}, do: confirm, location: table2,
+         expect: WRONG_LOCATION}
+      - {when: {state: WAITING, location: table1}, do: confirm, batch_id: b99,
+         expect: STALE_BATCH}
+      - {when: {state: WAITING, location: table1}, do: confirm, type: KITCHEN_LOADED,
+         expect: WRONG_TYPE}
+      # a repeated confirmation after the robot has left table1
+      - {when: {state: NAVIGATING, location: table2}, do: confirm, location: table1,
+         type: TABLE_RECEIVED, expect: NOT_WAITING}
+    expect:
+      route: [home, kitchen, table1, table2, table3, home]
+      orders:
+        table1: [DELIVERED, HANDED_OVER, NONE]
+        table2: [DELIVERED, HANDED_OVER, NONE]
+        table3: [DELIVERED, HANDED_OVER, NONE]
+
+  # ---------------------------------------------------------------- S6
+  - id: S6
+    title: Table1 does not confirm -> skipped, its food back to the kitchen
+    orders: [{tables: [table1, table2, table3], policy: via_kitchen}]
+    confirm_at: [kitchen, table2, table3]
+    actions:      # the customer at table1 confirms too late
+      - {when: {state: NAVIGATING, location: table2}, do: confirm, location: table1,
+         type: TABLE_RECEIVED, expect: NOT_WAITING}
+    expect:
+      route: [home, kitchen, table1, table2, table3, kitchen, home]
+      orders:
+        table1: [FAILED, RETURNED_TO_KITCHEN, TABLE_TIMEOUT]
+        table2: [DELIVERED, HANDED_OVER, NONE]
+        table3: [DELIVERED, HANDED_OVER, NONE]
+
+  # ---------------------------------------------------------------- S7
+  - id: S7
+    title: Table2 cancelled after pickup -> skipped (no pre-emption), food to kitchen
+    orders: [{tables: [table1, table2, table3], policy: via_kitchen}]
+    confirm_at: [kitchen, table1, table2, table3]
+    actions:
+      - {when: {state: NAVIGATING, location: table1}, delay: 2.0, do: cancel, table: table2}
+    expect:
+      route: [home, kitchen, table1, table3, kitchen, home]
+      orders:
+        table1: [DELIVERED, HANDED_OVER, NONE]
+        table2: [CANCELLED, RETURNED_TO_KITCHEN, NONE]
+        table3: [DELIVERED, HANDED_OVER, NONE]
+
+  # ------------------------------------------------------- policy edge case
+  - id: E18
+    title: Mixed policies in one batch -> kitchen for VIA_KITCHEN food, home for DIRECT_HOME food
+    orders: [{tables: [table1], policy: via_kitchen}, {tables: [table2], policy: direct_home}]
+    confirm_at: [kitchen, home]
+    expect:
+      route: [home, kitchen, table1, table2, kitchen, home]
+      orders:
+        table1: [FAILED, RETURNED_TO_KITCHEN, TABLE_TIMEOUT]
+        table2: [FAILED, UNLOADED_AT_HOME, TABLE_TIMEOUT]
+
+  # ------------------------------------------------- real Nav2 failure (sim only)
+  - id: NAV-FAIL
+    sim_only: true
+    title: Table2 pose unreachable (off the map) -> Nav2 aborts, retry, food to kitchen
+    config:
+      locations.table2: [9.5, 0.0, -1.5708]
+    orders: [{tables: [table1, table2], policy: via_kitchen}]
+    confirm_at: [kitchen, table1, table2]
+    expect:
+      route: [home, kitchen, table1, kitchen, home]
+      goals: [kitchen, table1, table2, table2, kitchen, home]
+      nav_failed: [table2, table2]
+      orders:
+        table1: [DELIVERED, HANDED_OVER, NONE]
+        table2: [FAILED, RETURNED_TO_KITCHEN, NAV_FAILED]

@@ -5,7 +5,7 @@
 | Status | **Approved design (Phase 2), M0** |
 | Platform | Ubuntu 22.04 · ROS 2 Humble · Nav2 1.1.x · Gazebo Sim Fortress (pending M0 audit) |
 | Language | Python 3.10 (rclpy) |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-12 (M1: milestones M1/M2 swapped at review; M3 implementation notes in §21) |
 
 This document is the single source of truth for *what* is built and *why*.
 `DEVELOPMENT_LOG.md` records *how* each milestone went; `traceability.md` maps every
@@ -126,7 +126,7 @@ flowchart LR
 | `butler_manager` | Order management, mission logic, confirmations, navigation client | Always |
 | `butler_viz` | `/butler/status` → `MarkerArray` for RViz (pure observer) | Demo |
 | `fake_nav2` | Scriptable `NavigateToPose` action server | Tests |
-| `scenario_runner` | Plays kitchen and customers from `scenarios.yaml` | Tests and demo |
+| `scenario_runner` | Plays kitchen and customers from `scenarios.yaml` (as built in `butler_sim`, §23) | Tests and demo |
 
 > **Why one manager node and not four** (order / mission / navigation / confirmation)?
 > Those responsibilities share tightly coupled state: the current stop, the cargo and
@@ -331,6 +331,51 @@ With one source of truth there is nothing to get out of sync.
 | DELIVERED | HANDED_OVER |
 | CANCELLED, FAILED | NOT_LOADED, ON_BOARD, RETURNED_TO_KITCHEN, UNLOADED_AT_HOME |
 
+### 6.5 Why the two fields answer different questions
+
+| | Business status | Physical food state |
+|---|---|---|
+| Question it answers | *Did the café fulfil this order?* | *Where is the food right now?* |
+| Final values | `DELIVERED`, `CANCELLED`, `FAILED` | `HANDED_OVER`, `RETURNED_TO_KITCHEN`, `UNLOADED_AT_HOME` |
+| Changed by | Decisions and outcomes: confirmations, cancel requests, timeouts, navigation failures | Only physical events: loading at the kitchen, hand-over at a table, unloading at the kitchen or at home (§6.2) |
+| Who relies on it | Host, customer, reporting | Kitchen, operator, the robot's own routing (cargo = `ON_BOARD`) |
+
+The two fields finish at **different moments**. The status becomes final when the
+outcome is known, for example when the table's confirmation window times out. The
+food is still on the tray at that point, so its state is `ON_BOARD`. It reaches its
+own final value later, when the food is physically taken off the robot.
+
+**Example (S3b, `VIA_KITCHEN`):**
+
+| Moment | status | food |
+|---|---|---|
+| Kitchen confirms loading | `IN_DELIVERY` | `ON_BOARD` |
+| Table confirmation times out | `FAILED (TABLE_TIMEOUT)` | `ON_BOARD` |
+| Robot arrives at the kitchen | `FAILED (TABLE_TIMEOUT)` | `RETURNED_TO_KITCHEN` |
+
+With `DIRECT_HOME` (S2), the last row instead happens at home after the operator's
+`HOME_UNLOADED` confirmation, and the food becomes `UNLOADED_AT_HOME`.
+
+**Why `FAILED` does not change to something else when the food is returned.**
+Returning or unloading food does not deliver the order: the customer still did not
+get their meal. The status records that business outcome, together with its reason
+(`KITCHEN_TIMEOUT`, `TABLE_TIMEOUT`, `NAV_FAILED`), and finished statuses never change
+(invariant 3). The food state records something else: that the tray no longer holds
+that food. `CANCELLED` works the same way. Cancelling is a decision and cannot remove
+food from the tray, so a cancellation after pickup leaves the food `ON_BOARD` until
+it is returned or unloaded.
+
+**What would go wrong with a single field.** Food that was cancelled or failed but
+is still on board would have nowhere to be recorded. The robot could then start a
+new batch, or report itself idle, with food still on its tray. Invariant 6 prevents
+this: a batch closes only when no order is `ON_BOARD`. The kitchen and the operator
+would also lose the information they need: the order failed, *and* its food is now
+at the kitchen or at home.
+
+Only some combinations are valid (§6.4). `DELIVERED` always means `HANDED_OVER`, and
+`HANDED_OVER` never appears with `FAILED` or `CANCELLED`. The `OrderBook` guards
+enforce this, and the tests check it after every event.
+
 ---
 
 ## 7. Robot state machine
@@ -448,10 +493,10 @@ orders are submitted:
   parameter `default_return_policy` (default `via_kitchen`).
 * The resolved policy is **stored on each order**, so it can never change during a
   mission (a parameter change affects only later requests).
-* **Effective per batch:** rule 3 fires if *any* on-board order is `VIA_KITCHEN`.
-  When the robot is at the kitchen anyway, *all* on-board food is unloaded there,
-  because the kitchen is the right place for food regardless of policy. A batch made
-  only of `DIRECT_HOME` orders goes straight home.
+* **Per order:** rule 3 fires if *any* on-board order is `VIA_KITCHEN`, but at the
+  kitchen **only `VIA_KITCHEN` food** is unloaded. `DIRECT_HOME` food stays
+  `ON_BOARD`, the robot then goes home and the operator unloads it (§10). A batch
+  made only of `DIRECT_HOME` orders goes straight home. (Corrected at M1 review.)
 * The policy governs *all* undelivered food (timeouts, cancellations, navigation
   failures), so there is one concept rather than one switch per failure type. Each
   scenario's test states the policy it runs with.
@@ -747,8 +792,8 @@ the same entries.
 | M | Deliverable | Verified where |
 |---|---|---|
 | **M0** | Read-only audit, apt dry run, repository skeleton, this document, development log, traceability matrix | Sandbox (scripts); your machine (audit) |
-| M1 | `butler_interfaces` | Your machine |
-| M2 | `OrderBook` + `Mission` + `scenarios.yaml` + CORE tests | Sandbox + your machine |
+| M1 | `OrderBook` + `Mission` (pure core) + CORE tests for S1–S7 and edge cases | Your machine (pytest, no ROS) |
+| M2 | `butler_interfaces` (msg/srv) + `butler_robot` package metadata + Apache-2.0 licence | Your machine |
 | M3 | `butler_manager` + `NavClient` + `fake_nav2` + INT tests | Your machine |
 | M4 | Café world, Waffle model, bridge, map, Nav2 bring-up; manual goal to each location | Your machine |
 | M5 | SIM runs of S1–S7 via `scenario_runner`; rosbags and recordings | Your machine |
@@ -783,3 +828,58 @@ your review → you push and tag (`m0` … `m6`).
 * `nav2_msgs/action/NavigateToPose` (Humble): verified on the target machine with
   `ros2 interface show`; the result is `std_msgs/Empty`, so outcome comes from the
   goal status.
+
+---
+
+## 21. M3 implementation notes (as built)
+
+Recorded so that every difference from the plan above is visible; none changes the
+architecture or the interfaces.
+
+| Topic | As built | Reason |
+|---|---|---|
+| INT test harness | One process, `SingleThreadedExecutor`, real `ButlerNode` + `FakeNav2` + an actor node, private `ROS_DOMAIN_ID`; talks only through the services, the topic and the action. Not `launch_testing` | Deterministic, ~45 s for all INT tests, and the manager's core can be invariant-checked after every executor step. Real processes were verified separately with `ros2 launch` and the ros2 CLI |
+| Scenario data | INT tests reuse the CORE `SCENARIOS` objects (same routes and outcomes). `scenarios.yaml` and `scenario_runner` are deferred to M5, where the Gazebo runs need a standalone actor | One source of truth already exists; no duplicate YAML before it has a second consumer |
+| `fake_nav2` | Fixed `travel_time_sec`; scripted `ok` / `abort` / `reject` / `hang`; honours cancels. "Hold" and "delayed acceptance" (§16.2) not built | Hold is replaced by cancelling on the status update; delayed acceptance / late results are covered by CORE tests E15/E16 and by the late CANCELED replies in INT E14 |
+| No navigation server | `NavClient` reports a rejection (deferred to the executor) instead of sending a goal that can never complete; if the graph is stale and a goal is lost, the watchdog ends it | Bounded failure either way; the core decides retries |
+| Event serialisation | `ButlerNode._dispatch` queues an event that arrives while another event's commands are executing | A synchronous callback once re-entered the core and a stale status was published last (found by INT tests); the queue makes this impossible by construction |
+| Timers | One-shot rclpy timers per kind, destroyed and re-created on re-arm | Delays differ per wait type; stale expiries are rejected by the core's token + deadline check |
+
+---
+
+## 22. M4 implementation notes (as built)
+
+Differences from §17.2, recorded so none is silent. The M1 core, M2 interfaces and
+M3 shell are unchanged; M4 only adds the `butler_sim` package.
+
+| Topic | As built | Reason |
+|---|---|---|
+| World, map, poses | One Python layout (`butler_sim/scripts/generate_cafe.py`, stdlib only) generates `worlds/cafe.sdf`, `maps/cafe.{pgm,yaml}` and `config/butler_cafe.yaml`. A test fails if the committed files differ from the generator output | The map is the exact obstacle footprint (5 cm cells), so it cannot drift from the world; no slam_toolbox run is needed and the result is reproducible |
+| Robot | `urdf/butler_waffle.urdf`: TurtleBot3 Waffle links, joints and meshes from the installed `turtlebot3_description`; primitive collisions; frictionless sphere casters; Fortress DiffDrive, JointStatePublisher and a 360-ray `gpu_lidar` | Reuses existing assets; minimal Fortress port |
+| IMU | Not included | Nothing consumes it: AMCL uses odometry and the scan, DWB uses odometry. Can be added without other changes |
+| Nav2 parameters | Copy of Humble `nav2_bringup/params/nav2_params.yaml`; the only change is AMCL `set_initial_pose: true` at home (0, 0, 0) | Upstream defaults already use `base_footprint`, `/scan`, sim time and a 0.22 m robot radius that fits the Waffle; fewer edits = fewer surprises |
+| butler_manager in sim | Same node and code; launched with `butler_robot/config/butler.yaml` then `butler_sim/config/butler_cafe.yaml` (real poses, `frame_id: map`, `nav_goal_timeout_sec: 180`) and `use_sim_time: true` | Parameters only, no code change; `fake_nav2` is not started, so exactly one `navigate_to_pose` server exists (Nav2's) |
+| Bridge | One `parameter_bridge` node (`cafe_bridge`) configured by `config/bridge.yaml` | One publisher per ROS topic; no duplicate bridges |
+| Start-up order | Gazebo, robot_state_publisher, spawn and bridge at t=0; Nav2 at 5 s; manager at 8 s (launch `TimerAction`) | Nav2 needs `/clock` and the robot's TF; the manager tolerates a late server anyway (M3 rejection path) |
+| Route verification | `scripts/sim_route_check.py` plays kitchen and customers through the public services and checks route, pose at every stop (TF `map→base_footprint`) and final order states. Opt-in pytest `test_sim_e2e.py` (`BUTLER_SIM_E2E=1`) wraps it | No mission logic outside the manager; normal `colcon test` stays fast and display-free |
+| Evidence images | Static overhead camera in the world (1 Hz), bridged to `/overhead_camera` | Screenshots from a headless run |
+
+---
+
+## 23. M5 implementation notes (as built)
+
+The M1 core, M2 interfaces, M3 shell and M4 simulation are unchanged; M5 adds
+scenario data, a runner and tests to `butler_sim`.
+
+| Topic | As built | Reason |
+|---|---|---|
+| Location | `butler_sim/scenarios/scenarios.yaml` and `butler_sim/scripts/scenario_runner.py` (planned: `butler_robot/scenarios`, `butler_robot` module) | The runner needs the simulation (TF, Nav2 goal statuses, café poses) and is a test actor, not robot code; keeping it in `butler_sim` leaves the approved `butler_robot` package untouched |
+| Single source of truth | CORE keeps its `SCENARIOS` objects (approved M1 tests untouched). `test_scenarios_data.py` cross-checks every YAML entry with a CORE counterpart (orders, confirmations, cancellations, config, route, goals, pre-emptions, final states). Sim-only entries are marked `sim_only` | Expectations cannot drift, without rewriting approved tests |
+| Runner model | Simulation up once (`cafe_sim.launch.py manager:=false`); one fresh `butler_manager` process per scenario with the scenario's parameter overrides (temporary params file over `butler.yaml` + `butler_cafe.yaml`, sim time) | Configuration (S1 auto-confirm, unreachable pose) is read at start-up; a fresh manager gives each scenario a clean order book |
+| Actor | Generic: `confirm_at` (confirm when waiting there) and one-shot `actions` triggered by `(robot_state, stop_location)` with an optional sim-time delay: cancel, or confirm with overridden location / batch / type and an expected reply code | No per-scenario code; reacts only to `/butler/status` like a real kitchen, customer or operator |
+| Observation | Goals: `(stop_location, nav_attempt)` transitions in `/butler/status`; results: `navigate_to_pose/_action/status`; arrivals: TF `map→base_footprint` when a goal SUCCEEDED, matched to the nearest configured pose within 0.35 m / 0.4 rad | Arrivals are measured physically, independently of the manager's own belief |
+| Pre-emption | A pre-empted goal may end CANCELED or ABORTED; the runner also requires the manager's "pre-empting" log line | Nav2 Humble's `bt_navigator` aborts the running goal when the next goal reaches it before the cancel ("goal preemption"); the manager ignores that reply as stale (seq token) |
+| Navigation failure | `NAV-FAIL`: table2 configured off the map; Nav2's planner fails, BT recoveries run, goal ABORTED, manager retries once, then fails the order (`NAV_FAILED`) and returns its food to the kitchen | Exercises real Nav2 failure + the manager's retry and recovery (design §11) without fault injection |
+| Not in SIM | Watchdog expiry (E14), late/orphan goals (E15–E17), goal rejection (E3), HOME unreachable → ERROR → resume (E13): covered by CORE and INT (`fake_nav2` can script them deterministically; real Nav2 cannot) | Deterministic tests where determinism is needed |
+| Timeouts in SIM | `kitchen_timeout_sec` / `table_timeout_sec` 15 s sim time (defaults in YAML) | Keeps a full run near 20 min; behaviour identical to 30 s |
+| Evidence | Per-scenario JSON report (checks, goals, results, arrival poses), manager logs, overhead PNG at each scenario end | Reviewable artefacts; rosbags not recorded (not needed for pass/fail) |

@@ -1,0 +1,12 @@
+# Cancel one order (design §6.3). Cancelling never moves food: food already on
+# board stays ON_BOARD and is returned according to the order's return policy.
+
+string order_id
+---
+uint8 ACCEPTED=0
+uint8 UNKNOWN_ORDER=1
+uint8 ALREADY_FINISHED=2
+
+bool   accepted
+uint8  code
+string message

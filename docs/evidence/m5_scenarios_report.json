@@ -1,0 +1,3060 @@
+[
+  {
+    "id": "S1",
+    "title": "Deliver without any confirmation (auto-confirm on arrival)",
+    "passed": true,
+    "wall_sec": 51.5,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.848,
+        1.357,
+        1.317
+      ],
+      [
+        1.613,
+        -0.643,
+        -1.814
+      ],
+      [
+        0.034,
+        -0.136,
+        0.241
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "47.1 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'home'], got ['kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "3 Nav2 goals, 3 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'home'], got ['home', 'kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.246 m / 0.254 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S2K",
+    "title": "Nobody loads the food at the kitchen -> home",
+    "passed": true,
+    "wall_sec": 62.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.848,
+        1.364,
+        1.324
+      ],
+      [
+        -0.029,
+        0.062,
+        -0.246
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "54.7 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'home'], got ['home', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.240 m / 0.246 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT'], got ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S2T",
+    "title": "Table does not confirm, DIRECT_HOME -> home, operator unloads",
+    "passed": true,
+    "wall_sec": 70.1,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.844,
+        1.357,
+        1.331
+      ],
+      [
+        1.627,
+        -0.644,
+        -1.813
+      ],
+      [
+        -0.078,
+        -0.235,
+        0.243
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "62.2 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'home'], got ['kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "3 Nav2 goals, 3 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'home'], got ['home', 'kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.248 m / 0.243 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT'], got ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "9 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm home",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S3A",
+    "title": "No kitchen confirmation -> home",
+    "passed": true,
+    "wall_sec": 60.1,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.88,
+        1.358,
+        1.331
+      ],
+      [
+        -0.024,
+        0.03,
+        -0.231
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "55.1 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'home'], got ['home', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.227 m / 0.240 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT'], got ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S3B",
+    "title": "Table does not confirm, VIA_KITCHEN -> kitchen -> home",
+    "passed": true,
+    "wall_sec": 91.4,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.859,
+        1.35,
+        1.328
+      ],
+      [
+        1.631,
+        -0.644,
+        -1.808
+      ],
+      [
+        2.878,
+        1.342,
+        1.327
+      ],
+      [
+        -0.014,
+        0.054,
+        -0.239
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "85.8 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'kitchen', 'home'], got ['kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "4 Nav2 goals, 4 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.245 m / 0.243 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "9 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S4A",
+    "title": "Cancelled on the way to the kitchen -> goal pre-empted -> home",
+    "passed": true,
+    "wall_sec": 24.8,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "ABORTED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      null,
+      [
+        0.148,
+        -0.01,
+        0.241
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "20.7 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['PREEMPTED', 'SUCCEEDED'], got ['ABORTED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 1, logged 1"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'home'], got ['home', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.148 m / 0.241 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'NOT_LOADED', 'NONE'], got ['CANCELLED', 'NOT_LOADED', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "5 messages OK"
+      },
+      {
+        "name": "cancel table1 (navigating kitchen)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S4B",
+    "title": "Cancelled on the way to the table -> goal pre-empted -> kitchen -> home",
+    "passed": true,
+    "wall_sec": 58.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "ABORTED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.843,
+        1.396,
+        1.332
+      ],
+      null,
+      [
+        2.781,
+        1.446,
+        1.331
+      ],
+      [
+        -0.055,
+        0.151,
+        -0.224
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "52.4 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'kitchen', 'home'], got ['kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "4 Nav2 goals, 4 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'PREEMPTED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 1, logged 1"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'kitchen', 'home'], got ['home', 'kitchen', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.242 m / 0.240 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE'], got ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "8 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "cancel table1 (navigating table1)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S5",
+    "title": "Three tables, all confirmed; stale and invalid confirmations rejected",
+    "passed": true,
+    "wall_sec": 91.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.811,
+        1.394,
+        1.331
+      ],
+      [
+        1.629,
+        -0.651,
+        -1.813
+      ],
+      [
+        3.289,
+        -0.842,
+        -1.313
+      ],
+      [
+        5.273,
+        -0.925,
+        -1.332
+      ],
+      [
+        0.074,
+        -0.101,
+        0.242
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "85.6 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table3', 'home'], got ['kitchen', 'table1', 'table2', 'table3', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'table3', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'table3', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.246 m / 0.258 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "4/4"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table2 (waiting table1)",
+        "ok": true,
+        "detail": "expected WRONG_LOCATION, got WRONG_LOCATION"
+      },
+      {
+        "name": "confirm type=2 batch=b99 location=table1 (waiting table1)",
+        "ok": true,
+        "detail": "expected STALE_BATCH, got STALE_BATCH"
+      },
+      {
+        "name": "confirm type=1 batch=b1 location=table1 (waiting table1)",
+        "ok": true,
+        "detail": "expected WRONG_TYPE, got WRONG_TYPE"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table1 (navigating table2)",
+        "ok": true,
+        "detail": "expected NOT_WAITING, got NOT_WAITING"
+      },
+      {
+        "name": "confirm table2",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S6",
+    "title": "Table1 does not confirm -> skipped, its food back to the kitchen",
+    "passed": true,
+    "wall_sec": 120.8,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.831,
+        1.403,
+        1.328
+      ],
+      [
+        1.618,
+        -0.639,
+        -1.809
+      ],
+      [
+        3.264,
+        -0.773,
+        -1.327
+      ],
+      [
+        5.275,
+        -0.935,
+        -1.333
+      ],
+      [
+        3.152,
+        1.364,
+        1.813
+      ],
+      [
+        -0.073,
+        0.038,
+        -0.244
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "114.5 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "6 Nav2 goals, 6 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.249 m / 0.244 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "12 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table1 (navigating table2)",
+        "ok": true,
+        "detail": "expected NOT_WAITING, got NOT_WAITING"
+      },
+      {
+        "name": "confirm table2",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S7",
+    "title": "Table2 cancelled after pickup -> skipped (no pre-emption), food to kitchen",
+    "passed": true,
+    "wall_sec": 98.4,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.849,
+        1.361,
+        1.351
+      ],
+      [
+        1.603,
+        -0.636,
+        -1.815
+      ],
+      [
+        5.257,
+        -0.895,
+        -1.33
+      ],
+      [
+        3.176,
+        1.39,
+        1.807
+      ],
+      [
+        -0.059,
+        -0.093,
+        -0.215
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "92.6 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table3', 'kitchen', 'home'], got ['kitchen', 'table1', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table3', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.247 m / 0.245 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE'], got ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "cancel table2 (navigating table1)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "E18",
+    "title": "Mixed policies in one batch -> kitchen for VIA_KITCHEN food, home for DIRECT_HOME food",
+    "passed": true,
+    "wall_sec": 116.4,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.839,
+        1.369,
+        1.326
+      ],
+      [
+        1.596,
+        -0.63,
+        -1.812
+      ],
+      [
+        3.255,
+        -0.822,
+        -1.33
+      ],
+      [
+        3.036,
+        1.317,
+        1.593
+      ],
+      [
+        -0.027,
+        0.061,
+        -0.245
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "submit ['table2']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "110.1 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.246 m / 0.245 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT'], got ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "13 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm home",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "NAV-FAIL",
+    "title": "Table2 pose unreachable (off the map) -> Nav2 aborts, retry, food to kitchen",
+    "passed": true,
+    "wall_sec": 130.3,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 2
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "ABORTED",
+      "ABORTED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.82,
+        1.396,
+        1.333
+      ],
+      [
+        1.625,
+        -0.642,
+        -1.812
+      ],
+      null,
+      null,
+      [
+        2.871,
+        1.421,
+        1.332
+      ],
+      [
+        -0.101,
+        0.009,
+        -0.231
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "123.7 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table2', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "6 Nav2 goals, 6 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'ABORTED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'ABORTED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.243 m / 0.241 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'NAV_FAILED'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'NAV_FAILED']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 1
+  },
+  {
+    "id": "S1",
+    "title": "Deliver without any confirmation (auto-confirm on arrival)",
+    "passed": true,
+    "wall_sec": 52.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.914,
+        1.382,
+        1.299
+      ],
+      [
+        1.639,
+        -0.653,
+        -1.811
+      ],
+      [
+        0.096,
+        -0.088,
+        0.247
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "47.4 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'home'], got ['kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "3 Nav2 goals, 3 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'home'], got ['home', 'kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.241 m / 0.272 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S2K",
+    "title": "Nobody loads the food at the kitchen -> home",
+    "passed": true,
+    "wall_sec": 59.6,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.836,
+        1.401,
+        1.334
+      ],
+      [
+        -0.013,
+        0.134,
+        -0.242
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "54.6 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'home'], got ['home', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.222 m / 0.242 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT'], got ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S2T",
+    "title": "Table does not confirm, DIRECT_HOME -> home, operator unloads",
+    "passed": true,
+    "wall_sec": 67.9,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.843,
+        1.455,
+        1.327
+      ],
+      [
+        1.628,
+        -0.622,
+        -1.796
+      ],
+      [
+        0.045,
+        -0.165,
+        0.239
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "62.7 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'home'], got ['kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "3 Nav2 goals, 3 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'home'], got ['home', 'kitchen', 'table1', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.262 m / 0.244 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT'], got ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "9 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm home",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S3A",
+    "title": "No kitchen confirmation -> home",
+    "passed": true,
+    "wall_sec": 62.1,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.836,
+        1.397,
+        1.329
+      ],
+      [
+        -0.054,
+        0.084,
+        -0.211
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "55.1 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'home'], got ['home', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.224 m / 0.242 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT'], got ['FAILED', 'NOT_LOADED', 'KITCHEN_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "6 messages OK"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S3B",
+    "title": "Table does not confirm, VIA_KITCHEN -> kitchen -> home",
+    "passed": true,
+    "wall_sec": 90.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.952,
+        1.318,
+        1.332
+      ],
+      [
+        1.582,
+        -0.626,
+        -1.809
+      ],
+      [
+        2.902,
+        1.335,
+        1.336
+      ],
+      [
+        -0.14,
+        0.057,
+        -0.226
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "84.2 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'kitchen', 'home'], got ['kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "4 Nav2 goals, 4 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.238 m / 0.239 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "9 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S4A",
+    "title": "Cancelled on the way to the kitchen -> goal pre-empted -> home",
+    "passed": true,
+    "wall_sec": 24.8,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "ABORTED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      null,
+      [
+        0.18,
+        -0.062,
+        0.226
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "19.0 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'home'], got ['kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "2 Nav2 goals, 2 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['PREEMPTED', 'SUCCEEDED'], got ['ABORTED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 1, logged 1"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'home'], got ['home', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.191 m / 0.226 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'NOT_LOADED', 'NONE'], got ['CANCELLED', 'NOT_LOADED', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "5 messages OK"
+      },
+      {
+        "name": "cancel table1 (navigating kitchen)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S4B",
+    "title": "Cancelled on the way to the table -> goal pre-empted -> kitchen -> home",
+    "passed": true,
+    "wall_sec": 56.9,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "ABORTED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.851,
+        1.389,
+        1.302
+      ],
+      null,
+      [
+        2.796,
+        1.419,
+        1.327
+      ],
+      [
+        -0.072,
+        0.113,
+        -0.237
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "51.8 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'kitchen', 'home'], got ['kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "4 Nav2 goals, 4 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'PREEMPTED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 1, logged 1"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'kitchen', 'home'], got ['home', 'kitchen', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.242 m / 0.269 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE'], got ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "8 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "cancel table1 (navigating table1)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S5",
+    "title": "Three tables, all confirmed; stale and invalid confirmations rejected",
+    "passed": true,
+    "wall_sec": 91.4,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.822,
+        1.406,
+        1.332
+      ],
+      [
+        1.634,
+        -0.658,
+        -1.814
+      ],
+      [
+        3.255,
+        -0.803,
+        -1.328
+      ],
+      [
+        5.273,
+        -0.912,
+        -1.33
+      ],
+      [
+        0.115,
+        -0.103,
+        0.244
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "85.8 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table3', 'home'], got ['kitchen', 'table1', 'table2', 'table3', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'table3', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'table3', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.249 m / 0.244 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "4/4"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table2 (waiting table1)",
+        "ok": true,
+        "detail": "expected WRONG_LOCATION, got WRONG_LOCATION"
+      },
+      {
+        "name": "confirm type=2 batch=b99 location=table1 (waiting table1)",
+        "ok": true,
+        "detail": "expected STALE_BATCH, got STALE_BATCH"
+      },
+      {
+        "name": "confirm type=1 batch=b1 location=table1 (waiting table1)",
+        "ok": true,
+        "detail": "expected WRONG_TYPE, got WRONG_TYPE"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table1 (navigating table2)",
+        "ok": true,
+        "detail": "expected NOT_WAITING, got NOT_WAITING"
+      },
+      {
+        "name": "confirm table2",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S6",
+    "title": "Table1 does not confirm -> skipped, its food back to the kitchen",
+    "passed": true,
+    "wall_sec": 114.3,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.871,
+        1.373,
+        1.335
+      ],
+      [
+        1.622,
+        -0.644,
+        -1.811
+      ],
+      [
+        3.284,
+        -0.867,
+        -1.329
+      ],
+      [
+        5.272,
+        -0.893,
+        -1.335
+      ],
+      [
+        3.17,
+        1.383,
+        1.813
+      ],
+      [
+        -0.058,
+        -0.034,
+        -0.238
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "108.0 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "6 Nav2 goals, 6 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.239 m / 0.242 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "12 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm type=2 batch=b1 location=table1 (navigating table2)",
+        "ok": true,
+        "detail": "expected NOT_WAITING, got NOT_WAITING"
+      },
+      {
+        "name": "confirm table2",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "S7",
+    "title": "Table2 cancelled after pickup -> skipped (no pre-emption), food to kitchen",
+    "passed": true,
+    "wall_sec": 94.2,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table3",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.897,
+        1.336,
+        1.327
+      ],
+      [
+        1.62,
+        -0.643,
+        -1.812
+      ],
+      [
+        5.256,
+        -0.861,
+        -1.401
+      ],
+      [
+        3.173,
+        1.382,
+        1.807
+      ],
+      [
+        -0.057,
+        0.137,
+        -0.244
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2', 'table3']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "87.6 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table3', 'kitchen', 'home'], got ['kitchen', 'table1', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table3', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table3', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.244 m / 0.244 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE'], got ['CANCELLED', 'RETURNED_TO_KITCHEN', 'NONE']"
+      },
+      {
+        "name": "order table3",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "cancel table2 (navigating table1)",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table3",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "E18",
+    "title": "Mixed policies in one batch -> kitchen for VIA_KITCHEN food, home for DIRECT_HOME food",
+    "passed": true,
+    "wall_sec": 119.9,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.836,
+        1.373,
+        1.33
+      ],
+      [
+        1.63,
+        -0.649,
+        -1.813
+      ],
+      [
+        3.288,
+        -0.946,
+        -1.336
+      ],
+      [
+        3.111,
+        1.339,
+        1.807
+      ],
+      [
+        -0.006,
+        0.117,
+        -0.242
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "submit ['table2']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "113.5 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "5 Nav2 goals, 5 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'table2', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.241 m / 0.242 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT'], got ['FAILED', 'UNLOADED_AT_HOME', 'TABLE_TIMEOUT']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "13 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm home",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  },
+  {
+    "id": "NAV-FAIL",
+    "title": "Table2 pose unreachable (off the map) -> Nav2 aborts, retry, food to kitchen",
+    "passed": true,
+    "wall_sec": 133.5,
+    "goals": [
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "table1",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 1
+      },
+      {
+        "location": "table2",
+        "attempt": 2
+      },
+      {
+        "location": "kitchen",
+        "attempt": 1
+      },
+      {
+        "location": "home",
+        "attempt": 1
+      }
+    ],
+    "nav_results": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "ABORTED",
+      "ABORTED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "arrival_poses": [
+      [
+        2.837,
+        1.376,
+        1.329
+      ],
+      [
+        1.604,
+        -0.633,
+        -1.811
+      ],
+      null,
+      null,
+      [
+        2.865,
+        1.356,
+        1.331
+      ],
+      [
+        -0.068,
+        0.121,
+        -0.235
+      ]
+    ],
+    "checks": [
+      {
+        "name": "submit ['table1', 'table2']",
+        "ok": true,
+        "detail": "accepted"
+      },
+      {
+        "name": "finished in time",
+        "ok": true,
+        "detail": "126.8 s sim"
+      },
+      {
+        "name": "Nav2 goals (location)",
+        "ok": true,
+        "detail": "expected ['kitchen', 'table1', 'table2', 'table2', 'kitchen', 'home'], got ['kitchen', 'table1', 'table2', 'table2', 'kitchen', 'home']"
+      },
+      {
+        "name": "one Nav2 goal per manager goal",
+        "ok": true,
+        "detail": "6 Nav2 goals, 6 manager goals"
+      },
+      {
+        "name": "Nav2 goal results",
+        "ok": true,
+        "detail": "expected ['SUCCEEDED', 'SUCCEEDED', 'ABORTED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED'], got ['SUCCEEDED', 'SUCCEEDED', 'ABORTED', 'ABORTED', 'SUCCEEDED', 'SUCCEEDED']"
+      },
+      {
+        "name": "goal pre-emptions sent by the manager",
+        "ok": true,
+        "detail": "expected 0, logged 0"
+      },
+      {
+        "name": "route (physically reached)",
+        "ok": true,
+        "detail": "expected ['home', 'kitchen', 'table1', 'kitchen', 'home'], got ['home', 'kitchen', 'table1', 'kitchen', 'home']"
+      },
+      {
+        "name": "stop accuracy",
+        "ok": true,
+        "detail": "worst 0.241 m / 0.242 rad (bounds 0.35 / 0.4)"
+      },
+      {
+        "name": "order table1",
+        "ok": true,
+        "detail": "expected ['DELIVERED', 'HANDED_OVER', 'NONE'], got ['DELIVERED', 'HANDED_OVER', 'NONE']"
+      },
+      {
+        "name": "order table2",
+        "ok": true,
+        "detail": "expected ['FAILED', 'RETURNED_TO_KITCHEN', 'NAV_FAILED'], got ['FAILED', 'RETURNED_TO_KITCHEN', 'NAV_FAILED']"
+      },
+      {
+        "name": "final robot state",
+        "ok": true,
+        "detail": "expected IDLE, got IDLE batch=''"
+      },
+      {
+        "name": "all scripted actions fired",
+        "ok": true,
+        "detail": "0/0"
+      },
+      {
+        "name": "status invariants",
+        "ok": true,
+        "detail": "11 messages OK"
+      },
+      {
+        "name": "confirm kitchen",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      },
+      {
+        "name": "confirm table1",
+        "ok": true,
+        "detail": "expected ACCEPTED, got ACCEPTED"
+      }
+    ],
+    "repeat": 2
+  }
+]

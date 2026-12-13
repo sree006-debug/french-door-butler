@@ -1,0 +1,39 @@
+# Parameters of butler_manager (design §14).
+# Location poses are [x, y, yaw] in frame_id (floats). The values below are
+# PROVISIONAL placeholders for M3 testing with fake_nav2; M4 replaces them with
+# service poses measured on the café map.
+butler_manager:
+  ros__parameters:
+    frame_id: map
+    tables: [table1, table2, table3]
+    locations:
+      home: [0.0, 0.0, 0.0]
+      kitchen: [3.0, 2.0, 1.5708]
+      table1: [1.5, -1.5, -1.5708]
+      table2: [3.0, -1.5, -1.5708]
+      table3: [4.5, -1.5, -1.5708]
+    require_kitchen_confirmation: true
+    require_table_confirmation: true
+    kitchen_timeout_sec: 30.0
+    table_timeout_sec: 30.0
+    default_return_policy: via_kitchen    # via_kitchen | direct_home
+    auto_unload_at_home: false
+    batch_window_sec: 3.0
+    tray_capacity: 3                      # 0 = unlimited
+    nav_goal_timeout_sec: 120.0           # 0 = watchdog off
+    nav_max_retries: 1
+    nav_action_name: navigate_to_pose
+
+# Scriptable stand-in for Nav2 (tests and demos without a simulator).
+fake_nav2:
+  ros__parameters:
+    action_name: navigate_to_pose
+    travel_time_sec: 2.0
+    location_names: [home, kitchen, table1, table2, table3]
+    locations:
+      home: [0.0, 0.0, 0.0]
+      kitchen: [3.0, 2.0, 1.5708]
+      table1: [1.5, -1.5, -1.5708]
+      table2: [3.0, -1.5, -1.5708]
+      table3: [4.5, -1.5, -1.5708]
+    behaviours: ['']                      # e.g. ['table1:abort', 'kitchen:hang']
